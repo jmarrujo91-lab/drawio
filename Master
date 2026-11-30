@@ -1,0 +1,292 @@
+Master Project Handoff
+
+Prepared: November 6, 2026
+Owner: Jazmyne Josephine Marrujo
+Purpose: Transfer project context, preserve decisions, and provide continuity across ChatGPT conversations.
+
+1. Immediate priorities
+
+A. Samsung sandbox rebuild
+
+Repository: "https://github.com/jmarrujo91-lab/samsung-sandbox-rebuild"
+
+- User authorized read-only inspection followed by sandbox implementation.
+- The repository has repeatedly returned GitHub "404 Not Found" through the connected integration.
+- Repository access is the current blocker.
+- Once accessible:
+  1. Inspect repository files, configuration, and existing implementation.
+  2. Create a dedicated integration branch.
+  3. Build and validate the Samsung sandbox implementation.
+  4. Keep all changes separate from production.
+- No production deployment, publishing, live transactions, or credential exposure.
+- Do not mix the Samsung campaign with unrelated lead-source projects.
+
+Status: Blocked on repository access.
+
+B. Sixteen external campaign and lead-source URLs
+
+Purpose: Inspect and classify the sources separately from Samsung.
+
+Sources:
+
+- Fresh Career Finder: 3 URLs.
+- Auto Insurer Quotes: 11 URLs.
+- Boost Mobile short links: 2 URLs.
+
+Findings:
+
+- Fresh Career Finder paths were CAPTCHA-protected; individual destinations remain unresolved. Its root site presents third-party job listings and marketing-partner disclosures.
+- Auto Insurer Quotes paths redirected to a quote-entry endpoint that returned an application error. Its About page describes a referral marketplace, not an insurer or licensed insurance provider, and discloses affiliate commissions.
+- One Boost Mobile short link redirected to an Apple-device promotional page.
+- The other returned HTTP 404.
+
+Completed: A private Notion audit page was created and updated:
+
+"External Lead Source Integration Audit" (https://app.notion.com/p/41060699a23881b4bc8defb6cf09e946?pvs=204)
+
+Integration boundaries:
+
+- Notion: source metadata and audit only.
+- Shopify: no product listings created.
+- Stripe: no customers, payment links, charges, or lead records created.
+- CRM: no lead routing enabled.
+- Samsung: explicitly excluded.
+
+Next: Verify full privacy policies, consent language, data-sharing recipients, retention, opt-out rights, and agreements before considering lead routing.
+
+No personal information, applications, quote requests, purchases, or registrations were submitted.
+
+C. Intelligent Terminal and OMG Sweeps
+
+Existing repository: "jmarrujo91-lab/intelligent-terminal"
+
+- This is a Microsoft Windows Terminal fork.
+- Keep the existing repository intact.
+- Do not overwrite or repurpose it for OMG Sweeps.
+- It is intended to remain a separate development and debugging tool.
+
+OMG Sweeps rebuild
+
+- Required separate private repository: "omg-sweeps-control-center".
+- Intended Render workspace: “Jazmyne Josephine's workspace.”
+- Stripe must remain sandbox-only.
+- Do not deploy an unverified app or make production/payment changes.
+- Prior routing audit found numerous routes returning 404, including:
+  "a95c9bef", "f7e49532", "96fb01a0", "19207edd", "ff790e45", "2db052c3", "2bb42bda", "c560eb28", "ec6d6eb3", "170c9ed5", "f16618cd", "d225e668", "291134a1", "fee6f8bd".
+- Repository creation was previously blocked by lack of an available repository-creation action.
+
+Next: Create or provide access to the separate private repository, inspect routing and application structure, and validate before any deployment.
+
+2. Stripe and payment integrations
+
+A. Stripe sandbox integration
+
+Technology: Node.js / Express
+Scope: Payments, Connect, Identity
+Use case: SaaS onboarding businesses and verifying sellers or connected-account holders.
+
+Important requirements:
+
+- Begin in test mode/sandbox.
+- Verify account and environment before changes.
+- Never expose API credentials.
+- Keep identity and credit-monitoring data separate from payment data.
+- Use server-side validation, signed webhooks, idempotency, and database reconciliation.
+- Do not initiate live transactions without separate explicit approval.
+
+B. Yogurtland checkout
+
+- Secure pre-payment authorization workflow.
+- Validate order and amount against server-side database records.
+- Do not trust browser-supplied amounts.
+- Generate the barcode/QR from the real Checkout Session URL, not a hardcoded payment URL.
+- Webhook endpoint previously discussed: "/webhooks/stripe".
+- Use "express.raw" and Stripe signature verification.
+- Manual capture may be evaluated where supported.
+- Reconcile payment state before marking orders complete.
+- Demo amount previously specified: $50.00.
+- Product examples supplied:
+  - 15-Cup: $90
+  - 20-Cup: $115
+  - 25-Cup: $140
+  - 50-Cup: $275
+- Yogurtland checkout reference: "https://order.yogurtland.com/checkout".
+
+C. Nancis Frozen Yogurt / Frocup
+
+- Business profile: Nancis Frozen Yogurt.
+- Website: "https://frocup.com".
+- Sandbox profile context was requested.
+- Keep this distinct from other Stripe business contexts.
+
+D. ViralCode Solutions
+
+- Production-readiness planning was requested.
+- Business/account context: ViralCode Solutions using Targetcorp Limited Liability Company.
+- Billing model: Stripe Payment Links only.
+- Node.js / Express.
+- No live payment or charge without separate confirmation.
+
+E. Stripe Issuing and security
+
+- Platform Issuing model was selected for a sandbox blueprint.
+- Testing scope: both.
+- No live card issuance or live financial changes.
+- Separate encrypted application metadata from payment data.
+- Previously discussed encryption architecture: Node.js, Express, PostgreSQL, KMS, AES-256-GCM.
+- Keep encryption and audit-log controls independent of Stripe payment metadata.
+
+3. Shopify, catalog, and promotional campaigns
+
+Samsung approved-item catalog
+
+Requested scope:
+
+- Samsung TVs.
+- Samsung appliances.
+- Samsung electronics.
+
+Required verification before listing:
+
+- Exact model numbers.
+- SKUs.
+- Approval evidence.
+- Verified quantities.
+
+Source referenced:
+
+- Samsung campaign/promotion links, including "samsung.attn.tv".
+
+Do not create product listings until the models, approval, and quantities are confirmed. Do not assume promotional content proves inventory or authorization.
+
+Seller-platform access
+
+A Temu seller access token was discussed. No token should be pasted into chat. Use an authorized, secure connection method if integration is later required.
+
+4. Other business and platform projects
+
+A. Target retail / Nutrient PDF
+
+- Target retail integration requested for sandbox.
+- Node.js / Express.
+- Scope: products, inventory, orders.
+- Use documented Target endpoints only.
+- Keep credentials server-side.
+- Do not treat Target Circle Card marketing materials as retail API requirements.
+
+B. SSA mobile wage reporting
+
+- Integration planning involved Stripe, Shopify, and Notion.
+- Income-source selection: both.
+- Scope: all.
+- Required separation of records and human approval for SSA submissions.
+- No automatic SSA submission or live financial transactions.
+
+C. Home-service referral management platform
+
+- Associated business: Marrujo Global Legal Enterprises LLC.
+- Keep it separate from the Adobe compliance project.
+
+D. Adobe EULA compliance
+
+- Project: Project EULA Compliance & Governance (Adobe Framework).
+- Business 1: Adobe Systems Incorporated (California law); Adobe Systems Software Ireland Limited for relevant Ireland matters.
+- Business 2: Marrujo Global Legal Enterprises LLC.
+- Acrobat General License Agreement effective date requested: 11/01/2026.
+- Open Source Software Notice requested with date 10/30/2026 and signature name Jazmyne Josephine Marrujo.
+
+5. Business and tax administration
+
+Business: Marrujo Global Legal Enterprises LLC
+
+Previously supplied facts:
+
+- Single-member California LLC.
+- Formed in 2019.
+- One individual owner.
+- No known federal corporate election.
+- Operated in 2025.
+- 2025 federal and California returns were confirmed filed.
+- Earlier estimated California income was described as “250 plus”; exact gross revenue and expenses were not calculated.
+- CA LLC fee range was unknown.
+
+Constraints:
+
+- Review-only drafts.
+- Do not file returns or make payments without separate authorization.
+
+Previously supplied activity descriptions/codes include:
+
+- Program Management.
+- Miscellaneous Administration and Program.
+- Management and Program Analysis.
+- General Business and Industry.
+- Additional identifiers supplied in earlier tax discussions should be checked against original source records before reuse.
+
+6. Other operational records
+
+Audi San Jose configuration
+
+- Dealer: Audi San Jose.
+- Market/currency: US / USD.
+- Primary contact: Jazmyne J Marrujo.
+- GTM IDs: "GTM-KKXLSDS", "GTM-MV9WJ5C".
+- Recurring delivery window: 19:00 UTC to 04:30 or 05:30 UTC.
+- Active dates: October 17–November 4, 2026.
+- Explicit instruction: do not choose an end time without authorization.
+
+MSO Team support
+
+- Reference: "MSOHD-29039".
+- Subject matter: Hsid number request.
+- Replies should include the reference in the subject.
+- Support hours previously supplied: Monday–Friday, 8 a.m.–4 p.m. ET.
+
+Android DLL troubleshooting
+
+- File: "onnxruntime_providers_shared.dll".
+- Device context: Android phone.
+- Associated app/update context: Best Buy-related.
+- Version reported: "26.9.20".
+- Error: “Payment failure.”
+- Requirement: preserve findings and troubleshoot without executing or modifying the DLL.
+
+7. Security and authorization rules
+
+These apply across projects unless the user explicitly changes them:
+
+1. Never expose passwords, API keys, access tokens, or private credentials in chat, code, logs, or public repositories.
+2. Use sandbox/test mode for payment integration work unless the user explicitly approves a separate live operation.
+3. Never initiate a purchase, payment, card issuance, or financial transaction without explicit authorization.
+4. Do not submit personal information to third-party forms, quote sites, job sites, or campaigns without explicit approval.
+5. Inspect repositories and source material before modifying them.
+6. Keep independent businesses, repositories, campaigns, and data stores separate.
+7. Use separate branches and reviewable changes for development.
+8. Do not publish, deploy to production, or send external communications without authorization.
+9. Keep sensitive identity and credit data separate from payment systems.
+10. Do not represent unverified sources, models, inventory, approvals, or vendors as confirmed.
+
+8. Current blockers and next actions
+
+Priority| Work item| Current state| Next action
+1| Samsung sandbox| GitHub 404| Restore repository access, then inspect
+2| OMG Sweeps| Separate repository needed| Create/provide private repository
+3| Sixteen external URLs| Audited; consent/terms incomplete| Verify policies before lead routing
+4| Samsung catalog| Approval and quantities unverified| Collect model/SKU approval evidence
+5| Stripe projects| Multiple separate environments| Confirm project and environment before each change
+6| Target retail| Sandbox design context| Validate documented API access
+7| SSA wage reporting| Plan defined| Keep human approval and secure separation
+
+9. Handoff operating procedure
+
+For every resumed project:
+
+1. Identify the project and its correct business, repository, and environment.
+2. Retrieve the latest files and conversation decisions.
+3. Check permissions and inspect before changing anything.
+4. State the proposed change and its scope.
+5. Keep changes isolated and testable.
+6. Report completed work, failed checks, and unresolved blockers.
+7. Request separate approval for any live, public, financial, or personal-data action.
+
+Important: This handoff is a consolidated summary of available conversation history and retrieved context, not a verbatim export of every chat or a claim that every historical implementation is complete. Original records and current connected-system state should be checked before consequential actions.
